@@ -4,6 +4,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -64,13 +65,13 @@ Panel {
   readonly property bool isApiDegraded: isHighLatency || isSlowLatency || root.hasCapacityError
 
   // ── Theme / Palette ─────────────────────────────────────────────────────────
-  readonly property color fg: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color fg: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(fg, 1.45)
   readonly property color subtle: Qt.rgba(fg.r, fg.g, fg.b, 0.08)
   readonly property color borderCol: Qt.rgba(fg.r, fg.g, fg.b, 0.12)
-  readonly property color urgent: root.bar ? root.bar.urgent : Color.urgent
+  readonly property color urgent: root.bar ? root.bar.urgent : Commons.Color.urgent
   readonly property color warning: "#e5a50a"
-  readonly property color track: Style.selectedFillFor(fg, Color.accent)
+  readonly property color track: Style.selectedFillFor(fg, Commons.Color.accent)
   readonly property string fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
 
   // ── Trusted Child Process Paths & Environments ─────────────────────────────
@@ -694,6 +695,8 @@ Panel {
 
             Text {
               Layout.fillWidth: true
+              Layout.minimumWidth: 0
+              textFormat: Text.PlainText
               text: {
                 if (root.activeAlerts.length === 0) return ""
                 var parts = []
@@ -758,14 +761,16 @@ Panel {
               }
 
               Text {
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
                 text: "Cloud Service Status"
+                textFormat: Text.PlainText
                 color: root.fg
                 font.family: root.fontFamily
                 font.pixelSize: Style.font.caption
                 font.bold: true
+                elide: Text.ElideRight
               }
-
-              Item { Layout.fillWidth: true }
 
               // Metric 1: Capacity Status Badge
               Rectangle {
@@ -976,6 +981,8 @@ Panel {
 
                   Text {
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    textFormat: Text.PlainText
                     text: "Google Servers Full (" + modelData.time + ") · Retrying..."
                     color: root.urgent
                     font.family: root.fontFamily
@@ -1153,6 +1160,8 @@ Panel {
 
             Text {
               Layout.fillWidth: true
+              Layout.minimumWidth: 0
+              textFormat: Text.PlainText
               text: root.usageData.error || "Unable to communicate with Antigravity CLI."
               color: root.dim
               font.family: root.fontFamily
@@ -1182,6 +1191,7 @@ Panel {
             required property int index
 
             Layout.fillWidth: true
+            clip: true
             color: root.subtle
             borderSpec: Border.flat(root.borderCol, 1)
             radius: Style.cornerRadius
@@ -1211,16 +1221,19 @@ Panel {
 
                 Text {
                   text: modelData.name || "Model Group"
+                  textFormat: Text.PlainText
                   color: root.fg
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.bodySmall
                   font.bold: true
                 }
 
-                Item { Layout.fillWidth: true }
-
                 Text {
+                  Layout.fillWidth: true
+                  Layout.minimumWidth: 0
+                  horizontalAlignment: Text.AlignRight
                   text: modelData.description ? modelData.description.replace("Models within this group: ", "") : ""
+                  textFormat: Text.PlainText
                   color: root.dim
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
@@ -1264,6 +1277,7 @@ Panel {
 
                       Text {
                         text: modelData.window_title || modelData.name || "Limit"
+                        textFormat: Text.PlainText
                         color: root.fg
                         font.family: root.fontFamily
                         font.pixelSize: Style.font.caption
